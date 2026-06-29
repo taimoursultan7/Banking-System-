@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+/* ==================== ANIMATED BACKGROUND GIF (CENTERED) ==================== */
+body {
+  position: relative;
+  background: #0F172A;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMTllczllM2lqNHZ6aGRuN2VuZTB2eGkzYnNtN3F2dnZmY3FzMGJiNSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/xUA7b1da1iGDk4O4kE/giphy.gif');
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  opacity: 0.18;
+  z-index: 0;
+  pointer-events: none;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+/* Dark theme input placeholders perfectly visible */
+input::placeholder,
+textarea::placeholder {
+  color: rgba(203, 213, 225, 0.6) !important;
+}
+
+/* ==================== RESPONSIVE DESIGN — ALL SCREEN SIZES ==================== */
+
+/* Mobile sidebar handling */
+@media (max-width: 768px) {
+  .responsive-sidebar {
+    position: fixed !important;
+    left: -100% !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    z-index: 50 !important;
+    transition: left 0.3s ease !important;
+    width: 240px !important;
+  }
+  .responsive-sidebar.open {
+    left: 0 !important;
+  }
+  .responsive-main {
+    padding: 16px !important;
+  }
+  .responsive-topbar {
+    padding: 10px 16px !important;
+  }
+  .responsive-footer {
+    flex-direction: column !important;
+    gap: 12px !important;
+    padding: 20px 16px !important;
+    align-items: center !important;
+  }
+  .responsive-search {
+    display: none !important;
+  }
+  .responsive-total {
+    padding: 4px 10px !important;
+  }
+  .responsive-total .total-label {
+    font-size: 8px !important;
+  }
+  .responsive-total .total-amount {
+    font-size: 12px !important;
+  }
+  .responsive-welcome {
+    display: none !important;
+  }
+  .mobile-menu-btn {
+    display: flex !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .mobile-menu-btn {
+    display: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  h2 {
+    font-size: 1.3rem !important;
+  }
+  .responsive-card {
+    padding: 14px !important;
+  }
+}
+
+/* Tablet */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .responsive-sidebar {
+    width: 200px !important;
+  }
+}
+
+/* Large screens */
+@media (min-width: 1440px) {
+  .responsive-main {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+}
+
+/* Select dropdown - perfect visibility with right-side arrow */
+select {
+  color: #F8FAFC !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23CBD5E1' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 10px center !important;
+  background-size: 14px !important;
+  padding-left: 14px !important;
+  padding-right: 32px !important;
+  min-width: 90px !important;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+select:focus {
+  border-color: #3B82F6 !important;
+}
+
+select option {
+  background: #1E293B !important;
+  color: #F8FAFC !important;
+  padding: 8px !important;
+  font-weight: 500;
+}
+
+/* Custom scrollbar for dark theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0F172A;
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Number input styling */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+button {
+  transition: all 0.15s ease;
+}
+
+
+:root {
+  --premium: #0f172a;
+}
+
+.custom-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 20px;
+}
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: #94a3b8;
+}
+
+/* Professional premium form inputs */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Premium transitions */
+button, input {
+  transition: all 0.15s cubic-bezier(0.23, 1.0, 0.32, 1);
+}
+
+input:focus {
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.06);
+}
+
+/* Premium card and layout polish */
+input::placeholder {
+  color: #cbd5e1;
+  font-weight: 400;
+}
